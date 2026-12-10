@@ -4164,11 +4164,66 @@ function QuickLinkCardFields({ cards, onChange, toast }) {
   );
 }
 
+const EMPTY_LOCATION = {
+  id: "", name: "", area: "", status: "Opening soon", kind: "Franchise branch", address: "", city: "Kathmandu",
+  phone: "", opening: "", classTimes: [], description: "", mapQuery: "", image: "", imageAlt: "",
+};
+
+function LocationFields({ locations, onChange, toast }) {
+  const setLoc = (i, patch) => onChange(locations.map((l, j) => (j === i ? { ...l, ...patch } : l)));
+  const move = (i, dir) => {
+    const j = i + dir;
+    if (j < 0 || j >= locations.length) return;
+    const next = [...locations];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+  const text = (i, l, key, label, hint) => (
+    <Field label={label} hint={hint}><TextInput value={l[key] || ""} onChange={(e) => setLoc(i, { [key]: e.target.value })} /></Field>
+  );
+  return (
+    <div className="space-y-4">
+      {locations.map((l, i) => (
+        <div key={i} className="rounded-xl border border-stone-200 bg-white p-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">{l.name || `Location ${i + 1}`}</p>
+            <div className="flex gap-1">
+              <Button variant="ghost" onClick={() => move(i, -1)} disabled={i === 0}><ChevronUp size={15} /></Button>
+              <Button variant="ghost" onClick={() => move(i, 1)} disabled={i === locations.length - 1}><ChevronDown size={15} /></Button>
+              <Button variant="ghost" className="text-red-600 hover:bg-red-50" onClick={() => { if (window.confirm(`Remove "${l.name || "this location"}"?`)) onChange(locations.filter((_, j) => j !== i)); }}><Trash2 size={15} /></Button>
+            </div>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {text(i, l, "name", "Name", "e.g. Yogmandu Yoga, Bansbari")}
+            {text(i, l, "area", "Area", "e.g. Bansbari")}
+            {text(i, l, "status", "Badge", "e.g. Opening soon, Booking open, Now open")}
+            {text(i, l, "kind", "Type", "e.g. Franchise branch")}
+            {text(i, l, "address", "Address")}
+            {text(i, l, "city", "City")}
+            {text(i, l, "phone", "Phone / WhatsApp", "with country code, e.g. +977-9714663693")}
+            {text(i, l, "opening", "Opening / hours line", "e.g. Classes from 15 December")}
+            {text(i, l, "mapQuery", "Google Maps search", "a landmark or the exact place name")}
+            {text(i, l, "id", "Short id", "lowercase, used in the page link, e.g. bansbari")}
+          </div>
+          <div className="mt-3 grid gap-3">
+            <Field label="Class times (one per line)"><LinesArea key={`${i}:${l.id}`} value={l.classTimes} onChange={(v) => setLoc(i, { classTimes: v })} rows={3} /></Field>
+            <Field label="Description (optional)"><TextArea rows={3} value={l.description || ""} onChange={(e) => setLoc(i, { description: e.target.value })} /></Field>
+            <Field label="Photo (optional)"><ImageField value={l.image} onChange={(v) => setLoc(i, { image: v })} toast={toast} /></Field>
+            {text(i, l, "imageAlt", "Photo description (SEO)")}
+          </div>
+        </div>
+      ))}
+      <Button variant="secondary" onClick={() => onChange([...locations, { ...EMPTY_LOCATION }])}><Plus size={15} /> Add location</Button>
+    </div>
+  );
+}
+
 function SectionFields({ fields, draft, setDraft, toast }) {
   const set = (name, value) => setDraft({ ...draft, [name]: value });
   return (
     <div className="grid gap-4">
       {fields.map((f) => {
+        if (f.type === "locations") return <LocationFields key={f.name} locations={draft[f.name] || []} onChange={(v) => set(f.name, v)} toast={toast} />;
         if (f.type === "cards") return <QuickLinkCardFields key={f.name} cards={draft[f.name] || []} onChange={(v) => set(f.name, v)} toast={toast} />;
         if (f.type === "slots") return <SectionImageSlotFields key={f.name} slots={draft[f.name] || []} onChange={(v) => set(f.name, v)} toast={toast} />;
         if (f.type === "textarea") return <Field key={f.name} label={f.label}><TextArea rows={4} value={draft[f.name] || ""} onChange={(e) => set(f.name, e.target.value)} /></Field>;

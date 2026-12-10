@@ -163,6 +163,67 @@ export const TIMING_NOTICE_DEFAULT = {
 
 // Headings and copy on /events. Kept admin-editable so the wording (and the
 // message shown when nothing is scheduled) can be changed without a deploy.
+// Studio locations — the main studio plus franchise branches, opened or
+// upcoming. Rendered on /locations and published there as one LocalBusiness
+// per location. Fill in only what a branch has confirmed.
+export type StudioLocation = {
+  id: string;
+  name: string;
+  area: string;
+  status: string;        // badge, e.g. "Main studio", "Now open", "Opening soon"
+  kind: string;          // e.g. "Main studio", "Franchise branch"
+  address: string;
+  city: string;
+  phone: string;
+  opening: string;       // e.g. "Classes from 15 December 2026"
+  classTimes: string[];  // one line each, e.g. "Morning 7:00–8:00 AM"
+  description: string;
+  mapQuery: string;      // what to search on Google Maps
+  image: string;
+  imageAlt: string;
+};
+
+export const LOCATIONS_DEFAULT: { eyebrow: string; title: string; titleEm: string; intro: string; locations: StudioLocation[] } = {
+  eyebrow: "Our Locations",
+  title: "Yogmandu,",
+  titleEm: "near you",
+  intro: "Practise with Yogmandu at our main studio in Mid-Baneshwor or at one of our new branches across Kathmandu. Message the location you want to visit to book a class.",
+  locations: [
+    {
+      id: "mid-baneshwor",
+      name: "Yogmandu, Mid-Baneshwor",
+      area: "Mid-Baneshwor",
+      status: "Main studio",
+      kind: "Main studio",
+      address: "Miteri Marg, Mid-Baneshwor-31",
+      city: "Kathmandu",
+      phone: "+977-9810263277",
+      opening: "Open Sun–Fri, 5:30 AM – 6:30 PM (closed Saturday)",
+      classTimes: [],
+      description: "Our home since 2018: daily classes, Yoga Alliance teacher training and Tibetan sound healing, minutes from New Baneshwor.",
+      mapQuery: "Yogmandu, Miteri Marg, Mid-Baneshwor, Kathmandu",
+      image: "",
+      imageAlt: "",
+    },
+    {
+      id: "bansbari",
+      name: "Yogmandu Yoga, Bansbari",
+      area: "Bansbari",
+      status: "Booking open",
+      kind: "Franchise branch",
+      address: "Bansbari, opposite Nepal Medical Council",
+      city: "Kathmandu",
+      phone: "+977-9714663693",
+      opening: "Classes from 15 December 2026",
+      classTimes: ["Morning 7:00–8:00 AM", "Evening 5:30–6:30 PM"],
+      description: "",
+      mapQuery: "Nepal Medical Council, Bansbari, Kathmandu",
+      image: "",
+      imageAlt: "",
+    },
+  ],
+};
+
 export const EVENTS_PAGE_DEFAULT = {
   eyebrow: "What's on",
   headingA: "Events &",
@@ -193,6 +254,7 @@ const SECTION_DEFAULTS = {
   SOUND_IN_SESSION: SOUND_IN_SESSION_DEFAULT,
   TIMING_NOTICE:    TIMING_NOTICE_DEFAULT,
   EVENTS_PAGE:      EVENTS_PAGE_DEFAULT,
+  LOCATIONS:        LOCATIONS_DEFAULT,
 } as const;
 
 export type SectionKey = keyof typeof SECTION_DEFAULTS;
@@ -202,7 +264,7 @@ export type SectionKey = keyof typeof SECTION_DEFAULTS;
 // Field schemas let the admin render a form for each bespoke section without
 // hardcoding shapes client-side. types: text | textarea | image | lines |
 // pairs (when/refund rows) | photos (src+alt list).
-type FieldDef = { name: string; label: string; type: "text" | "textarea" | "image" | "lines" | "pairs" | "photos" | "cards" | "slots" | "share" };
+type FieldDef = { name: string; label: string; type: "text" | "textarea" | "image" | "lines" | "pairs" | "photos" | "cards" | "slots" | "share" | "locations" };
 
 const SECTION_META: Record<SectionKey, { label: string; page: string; fields: FieldDef[] }> = {
   INSIDE_STUDIO: {
@@ -303,6 +365,17 @@ const SECTION_META: Record<SectionKey, { label: string; page: string; fields: Fi
       { name: "titleEm", label: "Heading — accented tail", type: "text" },
       { name: "body", label: "Paragraph", type: "textarea" },
       { name: "photos", label: "Photos", type: "photos" },
+    ],
+  },
+  LOCATIONS: {
+    label: "Our locations (main studio + branches)",
+    page: "/locations",
+    fields: [
+      { name: "eyebrow", label: "Eyebrow (small caps line)", type: "text" },
+      { name: "title", label: "Heading", type: "text" },
+      { name: "titleEm", label: "Heading — accented tail", type: "text" },
+      { name: "intro", label: "Intro paragraph", type: "textarea" },
+      { name: "locations", label: "Locations", type: "locations" },
     ],
   },
   EVENTS_PAGE: {

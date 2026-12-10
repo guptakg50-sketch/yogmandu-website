@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import Spinner from "@/components/Spinner";
+import Link from "next/link";
 import { mapLinkFor, mapEmbedFor, DEFAULT_MAP_QUERY } from "@/lib/site";
 
 const programs = [
@@ -247,6 +248,10 @@ export default function ContactForm() {
               Get Directions
             </a>
           </div>
+          <p className="text-center text-sm mt-6" style={{ color: "#5C3D2E" }}>
+            New branches are opening across Kathmandu.{" "}
+            <Link href="/locations" className="underline" style={{ color: "#6B2D8B" }}>See all our locations</Link>
+          </p>
         </div>
       </section>
     </>

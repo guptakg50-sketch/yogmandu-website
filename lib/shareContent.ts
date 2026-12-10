@@ -65,6 +65,12 @@ export const SHARE_PAGES: SharePage[] = [
     description: "Live online yoga classes taught in real time from our Kathmandu studio, not recordings. Join from anywhere, from NPR 500 a class or NPR 2,500 a month.",
   },
   {
+    path: "/locations",
+    label: "/locations",
+    title: "Yogmandu Locations in Kathmandu | Main Studio & New Branches",
+    description: "Find a Yogmandu studio near you: our main studio in Mid-Baneshwor and new branches across Kathmandu, including Bansbari. Class times, maps and WhatsApp.",
+  },
+  {
     path: "/contact",
     label: "/contact",
     title: "Contact Yogmandu | Book Yoga & Sound Healing in Kathmandu",
