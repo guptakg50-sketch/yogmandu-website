@@ -4,8 +4,9 @@ import { withShareText } from "@/lib/seo";
 import { mapLinkFor } from "@/lib/site";
 import { getSectionContent, type StudioLocation } from "@/lib/pageContent";
 
-// Locations are admin-editable (Page Content → Our locations).
-export const revalidate = 300;
+// Locations are admin-editable (Page Content → Our locations). 60s so the
+// admin's "live within a minute" save message is true for this page.
+export const revalidate = 60;
 
 const URL_BASE = "https://yogmandu.com/locations";
 
