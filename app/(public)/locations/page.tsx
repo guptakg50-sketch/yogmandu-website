@@ -30,6 +30,13 @@ export async function generateMetadata(): Promise<Metadata> {
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const digits = (s: string) => s.replace(/\D/g, "");
 
+/** Only a full http(s) link is shown or published; anything else is ignored. */
+function safeWebsite(url: string | undefined): string {
+  const u = (url || "").trim();
+  if (!/^https?:\/\//i.test(u)) return "";
+  try { return new URL(u).href; } catch { return ""; }
+}
+
 /** wa.me needs the full international number; local Nepali mobiles get 977. */
 function whatsappHref(phone: string): string {
   const d = digits(phone);
@@ -53,6 +60,7 @@ function locationSchema(l: StudioLocation, id: string) {
       addressCountry: "NP",
     },
     ...(l.mapQuery ? { hasMap: mapLinkFor(l.mapQuery) } : {}),
+    ...(safeWebsite(l.website) ? { sameAs: [safeWebsite(l.website)] } : {}),
     parentOrganization: { "@type": "Organization", name: "Yogmandu", url: "https://yogmandu.com" },
   };
 }
@@ -103,6 +111,7 @@ export default async function LocationsPage() {
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
           {locations.map((l) => {
             const wa = whatsappHref(l.phone);
+            const site = safeWebsite(l.website);
             const times = Array.isArray(l.classTimes) ? l.classTimes.filter(Boolean) : [];
             return (
               <article key={l.anchor} id={l.anchor} className="scroll-mt-28 rounded-2xl overflow-hidden flex flex-col"
@@ -140,6 +149,12 @@ export default async function LocationsPage() {
                       <a href={wa} target="_blank" rel="noopener noreferrer"
                         className="cta-lift px-6 py-3 rounded-full font-medium text-sm text-white" style={{ background: "#1E8E3E" }}>
                         WhatsApp {l.phone}
+                      </a>
+                    )}
+                    {site && (
+                      <a href={site} target="_blank" rel="noopener"
+                        className="cta-lift px-6 py-3 rounded-full font-medium text-sm text-white" style={{ background: "#6B2D8B" }}>
+                        Visit {l.websiteLabel || "website"} ↗
                       </a>
                     )}
                     {l.mapQuery && (

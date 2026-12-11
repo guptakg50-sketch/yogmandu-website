@@ -179,6 +179,8 @@ export type StudioLocation = {
   classTimes: string[];  // one line each, e.g. "Morning 7:00–8:00 AM"
   description: string;
   mapQuery: string;      // what to search on Google Maps
+  website: string;       // the branch's own site, if it has one (full https:// URL)
+  websiteLabel: string;  // e.g. "Tapoyard"
   image: string;
   imageAlt: string;
 };
@@ -202,6 +204,8 @@ export const LOCATIONS_DEFAULT: { eyebrow: string; title: string; titleEm: strin
       classTimes: [],
       description: "Our home since 2018: daily classes, Yoga Alliance teacher training and Tibetan sound healing, minutes from New Baneshwor.",
       mapQuery: "Yogmandu, Miteri Marg, Mid-Baneshwor, Kathmandu",
+      website: "",
+      websiteLabel: "",
       image: "",
       imageAlt: "",
     },
@@ -218,6 +222,8 @@ export const LOCATIONS_DEFAULT: { eyebrow: string; title: string; titleEm: strin
       classTimes: ["Morning 7:00–8:00 AM", "Evening 5:30–6:30 PM"],
       description: "",
       mapQuery: "Nepal Medical Council, Bansbari, Kathmandu",
+      website: "https://tapoyard.com/",
+      websiteLabel: "Tapoyard",
       image: "",
       imageAlt: "",
     },

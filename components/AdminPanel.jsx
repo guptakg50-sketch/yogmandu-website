@@ -4166,7 +4166,7 @@ function QuickLinkCardFields({ cards, onChange, toast }) {
 
 const EMPTY_LOCATION = {
   id: "", name: "", area: "", status: "Opening soon", kind: "Franchise branch", address: "", city: "Kathmandu",
-  phone: "", opening: "", classTimes: [], description: "", mapQuery: "", image: "", imageAlt: "",
+  phone: "", opening: "", classTimes: [], description: "", mapQuery: "", website: "", websiteLabel: "", image: "", imageAlt: "",
 };
 
 function LocationFields({ locations, onChange, toast }) {
@@ -4204,6 +4204,8 @@ function LocationFields({ locations, onChange, toast }) {
             {text(i, l, "opening", "Opening / hours line", "e.g. Classes from 15 December")}
             {text(i, l, "mapQuery", "Google Maps search", "a landmark or the exact place name")}
             {text(i, l, "id", "Short id", "lowercase, used in the page link, e.g. bansbari")}
+            {text(i, l, "website", "Branch website", "full link, e.g. https://tapoyard.com/")}
+            {text(i, l, "websiteLabel", "Website name", "e.g. Tapoyard")}
           </div>
           <div className="mt-3 grid gap-3">
             <Field label="Class times (one per line)"><LinesArea key={`${i}:${l.id}`} value={l.classTimes} onChange={(v) => setLoc(i, { classTimes: v })} rows={3} /></Field>
