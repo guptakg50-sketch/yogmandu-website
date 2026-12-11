@@ -74,6 +74,7 @@ export const defaultNavConfig = {
   rightLinks: [
     { href: "/events",  label: "Events" },
     { href: "/blog",    label: "Blog" },
+    { href: "/locations", label: "Branches" },
     { href: "/contact", label: "Contact" },
   ],
   youtubeUrl:    "https://www.youtube.com/@yogmandu",
@@ -96,6 +97,7 @@ export const defaultFooterConfig = {
     { href: "/about",   label: "About Us" },
     { href: "/gallery", label: "Gallery" },
     { href: "/blog",    label: "Blog" },
+    { href: "/locations", label: "Branches" },
     { href: "/contact", label: "Contact" },
   ],
   contact: [

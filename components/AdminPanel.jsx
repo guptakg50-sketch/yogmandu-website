@@ -2947,7 +2947,7 @@ const DEFAULT_NAV = {
     ]},
   ],
   leftLinks:    [{ href: "/about", label: "About" }, { href: "/gallery", label: "Gallery" }],
-  rightLinks:   [{ href: "/blog",  label: "Blog"  }, { href: "/contact", label: "Contact" }],
+  rightLinks:   [{ href: "/blog",  label: "Blog"  }, { href: "/locations", label: "Branches" }, { href: "/contact", label: "Contact" }],
   youtubeUrl:   "https://www.youtube.com/@yogmandu",
   tagline:      "Yoga & Sound Healing · Nepal",
   bookNowLabel: "Book Now",

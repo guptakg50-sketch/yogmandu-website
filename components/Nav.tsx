@@ -68,7 +68,7 @@ const DEFAULT_CONFIG = {
     },
   ] as ServiceGroup[],
   leftLinks:    [{ href: "/about", label: "About" }, { href: "/gallery", label: "Gallery" }],
-  rightLinks:   [{ href: "/events", label: "Events" }, { href: "/blog", label: "Blog" }, { href: "/contact", label: "Contact" }],
+  rightLinks:   [{ href: "/events", label: "Events" }, { href: "/blog", label: "Blog" }, { href: "/locations", label: "Branches" }, { href: "/contact", label: "Contact" }],
   youtubeUrl:   "https://www.youtube.com/@yogmandu",
   tagline:      "Yoga & Sound Healing · Nepal",
   bookNowLabel: "Book Now",
@@ -145,7 +145,7 @@ export default function Nav() {
         <div className="hidden md:grid" style={{ gridTemplateColumns: "1fr auto 1fr", alignItems: "center" }}>
 
           {/* Left */}
-          <ul className="flex items-center gap-6 text-sm font-light">
+          <ul className="flex items-center gap-3 lg:gap-6 text-sm font-light">
             <li ref={dropdownRef} style={{ position: "relative" }}>
               <button
                 onClick={() => setServicesOpen(o => !o)}
@@ -268,19 +268,19 @@ export default function Nav() {
           </ul>
 
           {/* Center logo */}
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10,
-            textDecoration: "none", justifyContent: "center", padding: "0 2rem" }}>
+          <Link href="/" className="px-3 lg:px-8" style={{ display: "flex", alignItems: "center", gap: 10,
+            textDecoration: "none", justifyContent: "center" }}>
             <picture>
               <source srcSet="/logo-nav-136-q70.webp" type="image/webp" />
               <img src="/logo-sm-136.png" alt="Yogmandu" width={120} height={48} fetchPriority="high" decoding="async" style={{ height: 48, width: "auto", objectFit: "contain" }} />
             </picture>
-            <span className="hidden lg:inline" style={{ fontSize: "0.95rem", letterSpacing: "0.22em", textTransform: "uppercase", color: "#7A5840", whiteSpace: "nowrap" }}>
+            <span className="hidden min-[1400px]:inline" style={{ fontSize: "0.95rem", letterSpacing: "0.22em", textTransform: "uppercase", color: "#7A5840", whiteSpace: "nowrap" }}>
               {cfg.tagline}
             </span>
           </Link>
 
           {/* Right */}
-          <ul className="flex items-center gap-3 lg:gap-6 text-sm font-light justify-end">
+          <ul className="flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-light justify-end">
             {cfg.rightLinks.map((l) => (
               <li key={l.href + l.label}>
                 <Link href={l.href} style={{
